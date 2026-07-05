@@ -1,0 +1,409 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --rose: #e85d8a;
+  --rose-deep: #c94277;
+  --cream: #fff8f0;
+  --gold: #f4b860;
+  --ink: #5b3a4a;
+  --ink-soft: #8a6275;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-quicksand), "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, #ffe3ec 0%, #fff0e5 35%, #ffd9e8 70%, #f3e3ff 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Floating hearts ─────────────────────────────── */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-55dvh) rotate(10deg);
+  }
+  100% {
+    transform: translateY(-115dvh) rotate(-6deg);
+  }
+}
+
+/* ── Cover ───────────────────────────────────────── */
+.cover {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 620px;
+  padding: 48px 32px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  box-shadow: 0 24px 60px rgba(201, 66, 119, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  animation: riseIn 0.9s ease both;
+}
+
+.cover-badge {
+  display: inline-block;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  background: #ffe0ec;
+  padding: 8px 18px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.cover-title {
+  font-family: var(--font-dancing), cursive;
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  line-height: 1.15;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cover-name {
+  font-size: clamp(3.4rem, 11vw, 5.6rem);
+  background: linear-gradient(120deg, var(--rose) 20%, var(--gold) 60%, var(--rose-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  animation: shimmer 3s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from {
+    filter: brightness(1) drop-shadow(0 0 0 rgba(244, 184, 96, 0));
+  }
+  to {
+    filter: brightness(1.12) drop-shadow(0 4px 14px rgba(244, 184, 96, 0.45));
+  }
+}
+
+.cover-sub {
+  margin: 22px auto 34px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.open-btn {
+  font-family: var(--font-quicksand), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(120deg, var(--rose), var(--rose-deep));
+  border: none;
+  border-radius: 999px;
+  padding: 16px 38px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(201, 66, 119, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.open-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 36px rgba(201, 66, 119, 0.5);
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.05);
+  }
+  24% {
+    transform: scale(1);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Slideshow ───────────────────────────────────── */
+.slideshow {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.polaroid {
+  width: 100%;
+  background: #fffdf9;
+  border-radius: 18px;
+  padding: 18px 18px 22px;
+  box-shadow:
+    0 22px 55px rgba(91, 58, 74, 0.22),
+    0 3px 10px rgba(91, 58, 74, 0.1);
+  transform: rotate(-1.2deg);
+  animation: slideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(46px) rotate(2.5deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(-1.2deg) scale(1);
+  }
+}
+
+.photo-frame {
+  width: 100%;
+  height: min(52dvh, 480px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #f7e8dc, #fbe3ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.polaroid-text {
+  text-align: center;
+  padding: 18px 10px 4px;
+}
+
+.slide-title {
+  font-family: var(--font-dancing), cursive;
+  font-size: 2rem;
+  color: var(--rose-deep);
+  margin-bottom: 8px;
+}
+
+.slide-caption {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ── Controls ────────────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.35rem;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--rose-deep);
+  box-shadow: 0 8px 20px rgba(201, 66, 119, 0.18);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-btn.primary {
+  background: linear-gradient(120deg, var(--rose), var(--rose-deep));
+  color: #fff;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(201, 66, 119, 0.25);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.dot.active {
+  background: var(--rose-deep);
+  transform: scale(1.35);
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+}
+
+/* ── Finale ──────────────────────────────────────── */
+.finale {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 640px;
+  padding: 44px 30px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border-radius: 32px;
+  box-shadow: 0 24px 60px rgba(201, 66, 119, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  animation: riseIn 0.9s ease both;
+}
+
+.finale-cake {
+  font-size: 2.6rem;
+  margin-bottom: 12px;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+.finale-title {
+  font-family: var(--font-dancing), cursive;
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  color: var(--rose-deep);
+  margin-bottom: 22px;
+  line-height: 1.2;
+}
+
+.finale-letter p {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.45rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.finale-signoff {
+  margin-top: 18px;
+  color: var(--rose-deep) !important;
+  font-size: 1.55rem !important;
+}
+
+.replay-btn {
+  margin-top: 28px;
+  font-family: var(--font-quicksand), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+  background: #ffe0ec;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.replay-btn:hover {
+  transform: translateY(-2px);
+  background: #ffd3e4;
+}
+
+/* ── Confetti ────────────────────────────────────── */
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-5dvh) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110dvh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Small screens ───────────────────────────────── */
+@media (max-width: 480px) {
+  .polaroid {
+    padding: 12px 12px 16px;
+  }
+
+  .photo-frame {
+    height: min(48dvh, 420px);
+  }
+
+  .slide-caption {
+    font-size: 1.2rem;
+  }
+}
